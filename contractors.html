@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Contractor - Lethabo Electrical Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .header-actions {
+            display: none;
+        }
+        
+        .contractor-profile-modal,
+        .hire-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .contractor-details {
+            margin: 20px 0;
+        }
+        
+        .detail-item {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .detail-item strong {
+            color: #2c3e50;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .specialties-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .specialty-tag {
+            background: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .contractor-card {
+            display: none;
+        }
+        
+        .contractor-card.visible {
+            display: block;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            display: none;
+        }
+        
+        .no-results.visible {
+            display: block;
+        }
+        
+        .problem-description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <!-- Login button removed -->
+            <div class="header-actions">
+                <!-- Login button removed -->
+            </div>
+            <div class="logo">
+                <h1>Lethabo Electrical Services</h1>
+                <p>Powering your world with excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="jobs.html">Job Apply</a></li>
+                    <li><a href="contractors.html" class="active">Find a Contractor</a></li>
+                    <li><a href="support.html">Support & Help</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Find a Licensed Contractor</h1>
+            <p>Connect with our network of certified electrical professionals</p>
+        </div>
+    </section>
+
+    <section class="contractor-search">
+        <div class="container">
+            <div class="search-box">
+                <h2>Search for Contractors</h2>
+                <form id="contractorSearchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="searchLocation">Location</label>
+                            <select id="searchLocation" name="searchLocation">
+                                <option value="">All Areas</option>
+                                <option value="johannesburg">Johannesburg</option>
+                                <option value="pretoria">Pretoria</option>
+                                <option value="sandton">Sandton</option>
+                                <option value="midrand">Midrand</option>
+                                <option value="randburg">Randburg</option>
+                                <option value="roodepoort">Roodepoort</option>
+                                <option value="alexandra">Alexandra</option>
+                                <option value="soweto">Soweto</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="searchSpecialty">Specialty</label>
+                            <select id="searchSpecialty" name="searchSpecialty">
+                                <option value="">All Specialties</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="solar">Solar Energy</option>
+                                <option value="security">Security Systems</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="emergency">Emergency Repairs</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-description">
+                        <div class="form-group">
+                            <label for="problemDescription">Describe Your Electrical Problem</label>
+                            <textarea id="problemDescription" name="problemDescription" placeholder="Please describe your electrical issue in detail. This will help us match you with the right contractor..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Search Contractors</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="contractor-results">
+        <div class="container">
+            <h2>Available Contractors</h2>
+            <div class="results-filter">
+                <span>Sort by:</span>
+                <select id="sortResults">
+                    <option value="rating">Highest Rated</option>
+                    <option value="experience">Most Experienced</option>
+                    <option value="location">Nearest First</option>
+                    <option value="name">Alphabetical</option>
+                </select>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <h3>No contractors found</h3>
+                <p>Try adjusting your search criteria or browse all contractors</p>
+            </div>
+            
+            <div class="contractor-grid">
+                <!-- Contractor 1 - Residential & Commercial -->
+                <div class="contractor-card visible" data-location="johannesburg" data-specialty="residential,commercial" data-name="Thabo Mbeki">
+                    <div class="contractor-info">
+                        <h3>Thabo Mbeki</h3>
+                        <p class="specialty">Residential & Commercial Electrician</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Johannesburg</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (28 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 12 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB123456</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('thabo')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Thabo Mbeki')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 2 - Solar -->
+                <div class="contractor-card visible" data-location="pretoria" data-specialty="solar" data-name="Nomsa Khumalo">
+                    <div class="contractor-info">
+                        <h3>Nomsa Khumalo</h3>
+                        <p class="specialty">Solar Installation Specialist</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Pretoria</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (15 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 8 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB789012</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('nomsa')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Nomsa Khumalo')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 3 - Industrial -->
+                <div class="contractor-card visible" data-location="midrand" data-specialty="industrial" data-name="Sipho Dlamini">
+                    <div class="contractor-info">
+                        <h3>Sipho Dlamini</h3>
+                        <p class="specialty">Industrial Electrician</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Midrand</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0 (42 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 15 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB345678</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('sipho')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Sipho Dlamini')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 4 - Security -->
+                <div class="contractor-card visible" data-location="sandton" data-specialty="security" data-name="Lerato Smith">
+                    <div class="contractor-info">
+                        <h3>Lerato Smith</h3>
+                        <p class="specialty">Security Systems Expert</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Sandton</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (36 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 10 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB901234</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('lerato')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Lerato Smith')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 5 - Residential & Emergency -->
+                <div class="contractor-card visible" data-location="alexandra" data-specialty="residential,emergency" data-name="David Molefe">
+                    <div class="contractor-info">
+                        <h3>David Molefe</h3>
+                        <p class="specialty">Residential & Emergency Electrician</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Alexandra</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (22 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 9 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB567890</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('david')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('David Molefe')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 6 - Commercial & Maintenance -->
+                <div class="contractor-card visible" data-location="soweto" data-specialty="commercial,maintenance" data-name="Sarah Johnson">
+                    <div class="contractor-info">
+                        <h3>Sarah Johnson</h3>
+                        <p class="specialty">Commercial & Maintenance Specialist</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Soweto</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.2 (31 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 11 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB234567</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('sarah')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Sarah Johnson')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 7 - Maintenance Specialist -->
+                <div class="contractor-card visible" data-location="randburg" data-specialty="maintenance" data-name="Mike Peterson">
+                    <div class="contractor-info">
+                        <h3>Mike Peterson</h3>
+                        <p class="specialty">Maintenance & Inspection Specialist</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Randburg</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.6 (19 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 7 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB678901</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('mike')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Mike Peterson')">Hire Now</button>
+                    </div>
+                </div>
+                
+                <!-- Contractor 8 - Emergency Specialist -->
+                <div class="contractor-card visible" data-location="roodepoort" data-specialty="emergency" data-name="Grace Williams">
+                    <div class="contractor-info">
+                        <h3>Grace Williams</h3>
+                        <p class="specialty">24/7 Emergency Electrician</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Roodepoort</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (27 reviews)</span>
+                        </div>
+                        <p class="experience"><i class="fas fa-briefcase"></i> 6 years experience</p>
+                        <p class="license"><i class="fas fa-id-card"></i> License: ECB345679</p>
+                    </div>
+                    <div class="contractor-actions">
+                        <button class="btn btn-view-profile" onclick="viewProfile('grace')">View Profile</button>
+                        <button class="btn btn-hire" onclick="showHireModal('Grace Williams')">Hire Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="become-contractor">
+        <div class="container">
+            <div class="become-contractor-content">
+                <h2>Become a Lethabo Electrical Contractor</h2>
+                <p>Join our network of trusted electrical professionals and get access to quality jobs, training resources, and business support.</p>
+                <div class="benefits">
+                    <h3>Benefits of Joining:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Steady stream of qualified leads</li>
+                        <li><i class="fas fa-check"></i> Marketing and brand exposure</li>
+                        <li><i class="fas fa-check"></i> Access to training and certifications</li>
+                        <li><i class="fas fa-check"></i> Business management tools</li>
+                        <li><i class="fas fa-check"></i> Competitive compensation</li>
+                    </ul>
+                </div>
+                <a href="jobs.html" class="btn">Apply to Join Our Network</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contractor Profile Modal -->
+    <div class="contractor-profile-modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="profileName">Contractor Profile</h2>
+                <button class="close-modal" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="contractor-details">
+                <div class="detail-item">
+                    <strong>Specialization:</strong> <span id="profileSpecialty"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Location:</strong> <span id="profileLocation"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Experience:</strong> <span id="profileExperience"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>License:</strong> <span id="profileLicense"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Rating:</strong> <span id="profileRating"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Services:</strong>
+                    <div class="specialties-list" id="profileServices"></div>
+                </div>
+                <div class="detail-item">
+                    <strong>About:</strong>
+                    <p id="profileAbout"></p>
+                </div>
+                <div class="detail-item">
+                    <strong>Certifications:</strong>
+                    <p id="profileCertifications"></p>
+                </div>
+                <div class="detail-item">
+                    <strong>Availability:</strong>
+                    <p id="profileAvailability"></p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="closeProfileModal()">Close</button>
+                <button class="btn btn-hire" id="hireFromProfile">Hire This Contractor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hire Modal -->
+    <div class="hire-modal" id="hireModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="hireContractorName">Hire Contractor</h2>
+                <button class="close-modal" onclick="closeHireModal()">&times;</button>
+            </div>
+            <form id="hireForm">
+                <div class="form-group">
+                    <label for="clientName">Your Full Name *</label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number *</label>
+                    <input type="tel" id="clientPhone" name="clientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email Address *</label>
+                    <input type="email" id="clientEmail" name="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientAddress">Service Address *</label>
+                    <input type="text" id="clientAddress" name="clientAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceNeeded">Service Needed</label>
+                    <input type="text" id="serviceNeeded" name="serviceNeeded" value="" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="problemDetails">Problem Description</label>
+                    <textarea id="problemDetails" name="problemDetails" rows="4" readonly></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="preferredDate">Preferred Service Date</label>
+                    <input type="date" id="preferredDate" name="preferredDate">
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="button" class="btn btn-outline" onclick="closeHireModal()">Cancel</button>
+                    <button type="submit" class="btn">Confirm Hire Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lethabo Electrical Services</h3>
+                    <p>Powering your world with excellence since 2010. We provide reliable electrical services for residential and commercial clients throughout South Africa.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="contractors.html">Find a Contractor</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Home Wiring</a></li>
+                        <li><a href="services.html">Lighting Installation</a></li>
+                        <li><a href="services.html">Electrical Repairs</a></li>
+                        <li><a href="services.html">Office Systems</a></li>
+                        <li><a href="services.html">Solar Installation</a></li>
+                        <li><a href="services.html">Maintenance</a></li>
+                        <li><a href="services.html">Emergency Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Main Street, Johannesburg, 2000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>011 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@lethaboelectric.co.za</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 8AM-5PM | Sat: 9AM-1PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lethabo Electrical Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contractor data
+        const contractors = {
+            'thabo': {
+                name: 'Thabo Mbeki',
+                specialty: 'Residential & Commercial Electrician',
+                location: 'Johannesburg',
+                experience: '12 years',
+                license: 'ECB123456',
+                rating: '4.5 (28 reviews)',
+                services: ['Home Wiring', 'Lighting Installation', 'Electrical Upgrades', 'Commercial Systems'],
+                about: 'Thabo is a highly experienced electrician specializing in both residential and commercial electrical systems. He is known for his attention to detail and commitment to safety standards.',
+                certifications: 'Master Electrician, OSHA Certified, Green Energy Specialist',
+                availability: 'Available within 24-48 hours for emergency services'
+            },
+            'nomsa': {
+                name: 'Nomsa Khumalo',
+                specialty: 'Solar Installation Specialist',
+                location: 'Pretoria',
+                experience: '8 years',
+                license: 'ECB789012',
+                rating: '5.0 (15 reviews)',
+                services: ['Solar Panel Installation', 'Battery Systems', 'Grid-tied Systems', 'Energy Monitoring'],
+                about: 'Nomsa specializes in renewable energy solutions and has helped numerous homes and businesses transition to solar power with significant cost savings.',
+                certifications: 'Solar PV Installation Certified, NABCEP Certified, Battery Storage Specialist',
+                availability: 'Available for consultations and installations within 1 week'
+            },
+            'sipho': {
+                name: 'Sipho Dlamini',
+                specialty: 'Industrial Electrician',
+                location: 'Midrand',
+                experience: '15 years',
+                license: 'ECB345678',
+                rating: '4.0 (42 reviews)',
+                services: ['Industrial Wiring', 'Motor Controls', 'Three-phase Systems', 'Factory Maintenance'],
+                about: 'Sipho has extensive experience in industrial electrical systems and is the go-to electrician for factories and manufacturing facilities in the area.',
+                certifications: 'Industrial Electrician License, Motor Control Specialist, OSHA 30-Hour',
+                availability: 'Available for scheduled maintenance and emergency repairs'
+            },
+            'lerato': {
+                name: 'Lerato Smith',
+                specialty: 'Security Systems Expert',
+                location: 'Sandton',
+                experience: '10 years',
+                license: 'ECB901234',
+                rating: '5.0 (36 reviews)',
+                services: ['Security System Wiring', 'CCTV Installation', 'Access Control', 'Alarm Systems'],
+                about: 'Lerato combines electrical expertise with security system knowledge to provide comprehensive safety solutions for homes and businesses.',
+                certifications: 'Security Systems Certified, CCTV Installation Specialist, Access Control Expert',
+                availability: 'Available within 48 hours for new installations'
+            },
+            'david': {
+                name: 'David Molefe',
+                specialty: 'Residential & Emergency Electrician',
+                location: 'Alexandra',
+                experience: '9 years',
+                license: 'ECB567890',
+                rating: '4.7 (22 reviews)',
+                services: ['Emergency Repairs', 'Home Wiring', 'Electrical Troubleshooting', 'Safety Inspections'],
+                about: 'David specializes in quick response emergency electrical services and is available 24/7 for urgent electrical issues in residential properties.',
+                certifications: 'Emergency Electrician Certified, Safety Inspection Certified',
+                availability: '24/7 Emergency Services Available'
+            },
+            'sarah': {
+                name: 'Sarah Johnson',
+                specialty: 'Commercial & Maintenance Specialist',
+                location: 'Soweto',
+                experience: '11 years',
+                license: 'ECB234567',
+                rating: '4.2 (31 reviews)',
+                services: ['Commercial Wiring', 'Preventive Maintenance', 'Energy Audits', 'System Upgrades'],
+                about: 'Sarah focuses on commercial electrical systems and preventive maintenance programs to help businesses avoid downtime and reduce energy costs.',
+                certifications: 'Commercial Electrician License, Energy Auditor Certified, Maintenance Specialist',
+                availability: 'Available for scheduled maintenance and commercial projects'
+            },
+            'mike': {
+                name: 'Mike Peterson',
+                specialty: 'Maintenance & Inspection Specialist',
+                location: 'Randburg',
+                experience: '7 years',
+                license: 'ECB678901',
+                rating: '4.6 (19 reviews)',
+                services: ['Preventive Maintenance', 'Electrical Inspections', 'System Testing', 'Safety Audits'],
+                about: 'Mike specializes in maintenance and inspection services, helping clients maintain safe and efficient electrical systems through regular check-ups.',
+                certifications: 'Maintenance Specialist, Inspection Certified, Safety Auditor',
+                availability: 'Available for scheduled maintenance within 3-5 business days'
+            },
+            'grace': {
+                name: 'Grace Williams',
+                specialty: '24/7 Emergency Electrician',
+                location: 'Roodepoort',
+                experience: '6 years',
+                license: 'ECB345679',
+                rating: '5.0 (27 reviews)',
+                services: ['Emergency Repairs', 'Power Outages', 'Fault Finding', 'Urgent Electrical Issues'],
+                about: 'Grace provides 24/7 emergency electrical services and is known for her quick response times and effective problem-solving skills.',
+                certifications: 'Emergency Electrician Certified, Advanced Troubleshooting',
+                availability: '24/7 Emergency Response Available'
+            }
+        };
+
+        let currentProblemDescription = '';
+
+        // Search functionality
+        document.getElementById('contractorSearchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            searchContractors();
+        });
+
+        function searchContractors() {
+            const location = document.getElementById('searchLocation').value.toLowerCase();
+            const specialty = document.getElementById('searchSpecialty').value.toLowerCase();
+            currentProblemDescription = document.getElementById('problemDescription').value;
+            
+            const contractorCards = document.querySelectorAll('.contractor-card');
+            let visibleCount = 0;
+            
+            contractorCards.forEach(card => {
+                const cardLocation = card.getAttribute('data-location').toLowerCase();
+                const cardSpecialty = card.getAttribute('data-specialty').toLowerCase();
+                
+                const locationMatch = !location || cardLocation.includes(location);
+                const specialtyMatch = !specialty || cardSpecialty.includes(specialty);
+                
+                if (locationMatch && specialtyMatch) {
+                    card.classList.add('visible');
+                    visibleCount++;
+                } else {
+                    card.classList.remove('visible');
+                }
+            });
+            
+            // Show/hide no results message
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.classList.add('visible');
+            } else {
+                noResults.classList.remove('visible');
+            }
+        }
+
+        // View Profile Function
+        function viewProfile(contractorId) {
+            const contractor = contractors[contractorId];
+            if (contractor) {
+                document.getElementById('profileName').textContent = contractor.name;
+                document.getElementById('profileSpecialty').textContent = contractor.specialty;
+                document.getElementById('profileLocation').textContent = contractor.location;
+                document.getElementById('profileExperience').textContent = contractor.experience;
+                document.getElementById('profileLicense').textContent = contractor.license;
+                document.getElementById('profileRating').textContent = contractor.rating;
+                document.getElementById('profileAbout').textContent = contractor.about;
+                document.getElementById('profileCertifications').textContent = contractor.certifications;
+                document.getElementById('profileAvailability').textContent = contractor.availability;
+                
+                // Populate services
+                const servicesContainer = document.getElementById('profileServices');
+                servicesContainer.innerHTML = '';
+                contractor.services.forEach(service => {
+                    const tag = document.createElement('span');
+                    tag.className = 'specialty-tag';
+                    tag.textContent = service;
+                    servicesContainer.appendChild(tag);
+                });
+                
+                // Set hire button
+                document.getElementById('hireFromProfile').onclick = function() {
+                    closeProfileModal();
+                    showHireModal(contractor.name, contractor.specialty);
+                };
+                
+                document.getElementById('profileModal').style.display = 'flex';
+            }
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        // Hire Modal Functions
+        function showHireModal(contractorName, contractorSpecialty) {
+            document.getElementById('hireContractorName').textContent = 'Hire ' + contractorName;
+            document.getElementById('serviceNeeded').value = contractorSpecialty;
+            document.getElementById('problemDetails').value = currentProblemDescription;
+            document.getElementById('hireModal').style.display = 'flex';
+        }
+
+        function closeHireModal() {
+            document.getElementById('hireModal').style.display = 'none';
+        }
+
+        // Hire Form Submission
+        document.getElementById('hireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clientName = document.getElementById('clientName').value;
+            const contractorName = document.getElementById('hireContractorName').textContent.replace('Hire ', '');
+            
+            alert(`Thank you ${clientName}! Your hire request for ${contractorName} has been submitted. The contractor will contact you within 24 hours.`);
+            
+            closeHireModal();
+            document.getElementById('hireForm').reset();
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('contractor-profile-modal')) {
+                closeProfileModal();
+            }
+            if (e.target.classList.contains('hire-modal')) {
+                closeHireModal();
+            }
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+    </script>
+</body>
+</html>

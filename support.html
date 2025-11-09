@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Help - Lethabo Electrical Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Feedback Section Styles */
+        .feedback-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .feedback-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feedback-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .feedback-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .feedback-form input,
+        .feedback-form select,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .feedback-form input:focus,
+        .feedback-form select:focus,
+        .feedback-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .feedback-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .star:hover,
+        .star.active {
+            color: #f39c12;
+        }
+        
+        .feedback-success {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .feedback-success i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #28a745;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #e74c3c;
+        }
+        
+        .header-actions {
+            display: none;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <!-- Login button removed -->
+            <div class="header-actions">
+                <!-- Login functionality removed -->
+            </div>
+            <div class="logo">
+                <h1>Lethabo Electrical Services</h1>
+                <p>Powering your world with excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="jobs.html">Job Apply</a></li>
+                    <li><a href="contractors.html">Find a Contractor</a></li>
+                    <li><a href="support.html" class="active">Support & Help</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Support & Help Center</h1>
+            <p>Find answers to your questions or get assistance</p>
+        </div>
+    </section>
+
+    <section class="help-search">
+        <div class="container">
+            <div class="search-box">
+                <h2>How can we help you today?</h2>
+                <form id="helpSearchForm">
+                    <div class="search-input">
+                        <input type="text" placeholder="Search our help articles..." id="helpQuery" name="helpQuery">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="help-categories">
+        <div class="container">
+            <h2>Browse Help Topics</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>General Questions</h3>
+                    <p>Common questions about our services and processes</p>
+                    <a href="#general-questions" class="btn btn-small">View Articles</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Technical Support</h3>
+                    <p>Troubleshooting and technical assistance</p>
+                    <a href="#technical-support" class="btn btn-small">View Articles</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>Billing & Payments</h3>
+                    <p>Questions about invoices and payment methods</p>
+                    <a href="#billing-payments" class="btn btn-small">View Articles</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Appointments</h3>
+                    <p>Scheduling, rescheduling and cancellations</p>
+                    <a href="#appointments" class="btn btn-small">View Articles</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety Information</h3>
+                    <p>Electrical safety tips and guidelines</p>
+                    <a href="#safety-info" class="btn btn-small">View Articles</a>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Contractor Support</h3>
+                    <p>Resources for our contractor network</p>
+                    <a href="#contractor-support" class="btn btn-small">View Articles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" id="general-questions">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-category">
+                <h3>General Questions</h3>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What areas do you service?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We currently service the entire Gauteng province, including Johannesburg, Pretoria, Sandton, Midrand, and surrounding areas. We're expanding to other provinces soon.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Are your electricians licensed and insured?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our electricians are fully licensed with the Electrical Contracting Board (ECB) and carry comprehensive liability insurance. We verify all credentials before hiring and maintain ongoing training.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What are your hours of operation?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our office hours are Monday-Friday 8:00 AM to 5:00 PM, and Saturday 9:00 AM to 1:00 PM. However, we offer 24/7 emergency services for urgent electrical issues.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-category" id="technical-support">
+                <h3>Technical Support</h3>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What should I do if I experience a power outage?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>First, check if the outage is limited to your home or if neighbors are also affected. If it's just your home, check your circuit breaker panel for tripped breakers. If you can't identify the issue or it persists, contact us immediately for assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How often should I have my electrical system inspected?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend a full electrical safety inspection every 3-5 years for most homes, and annually for homes over 40 years old. Commercial properties should be inspected annually.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-category" id="billing-payments">
+                <h3>Billing & Payments</h3>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What payment methods do you accept?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept cash, credit/debit cards (Visa, Mastercard), EFT payments, and mobile payments (SnapScan, Zapper). Payment is due upon completion of work unless other arrangements have been made.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do you offer payment plans for large projects?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, for large projects over R20,000, we can arrange a payment plan with an initial deposit and scheduled payments. Contact our office to discuss options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-container">
+                <h2>Share Your Feedback</h2>
+                <p>We value your opinion! Please share your experience with our services or let us know how we can improve.</p>
+                
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedbackName">Full Name *</label>
+                            <input type="text" id="feedbackName" name="feedbackName" required>
+                            <div class="error-message" id="nameError">Please enter your full name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackEmail">Email Address *</label>
+                            <input type="email" id="feedbackEmail" name="feedbackEmail" required>
+                            <div class="error-message" id="emailError">Please enter a valid email address</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackType">Feedback Type *</label>
+                        <select id="feedbackType" name="feedbackType" required>
+                            <option value="">Select feedback type</option>
+                            <option value="compliment">Compliment</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="general">General Feedback</option>
+                        </select>
+                        <div class="error-message" id="typeError">Please select a feedback type</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Overall Rating *</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <input type="hidden" id="ratingValue" name="ratingValue" required>
+                        <div class="error-message" id="ratingError">Please provide a rating</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback *</label>
+                        <textarea id="feedbackMessage" name="feedbackMessage" placeholder="Please share your experience, suggestions, or concerns..." required></textarea>
+                        <div class="error-message" id="messageError">Please enter your feedback</div>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitFeedback">
+                        <i class="fas fa-paper-plane"></i> Submit Feedback
+                    </button>
+                </form>
+                
+                <div class="feedback-success" id="feedbackSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Thank You for Your Feedback!</h3>
+                    <p>We appreciate you taking the time to share your experience with us. Your feedback helps us improve our services.</p>
+                    <p>We'll review your comments and get back to you if necessary.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency-support">
+        <div class="container">
+            <div class="emergency-content">
+                <h2>Need Immediate Assistance?</h2>
+                <p>For electrical emergencies that could pose immediate danger, contact our 24/7 emergency line:</p>
+                <a href="tel:+27821234567" class="btn btn-emergency"><i class="fas fa-phone"></i> Call Emergency: 082 123 4567</a>
+                <p class="emergency-note">Examples of emergencies: sparking wires, burning smells from electrical panels, exposed live wires, or any situation that could lead to fire or electrocution.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-support">
+        <div class="container">
+            <h2>Still Need Help?</h2>
+            <p>If you couldn't find the answer to your question, our support team is ready to assist you.</p>
+            <div class="contact-options">
+                <div class="contact-option">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Support</h3>
+                    <p>For non-urgent inquiries, email us at:</p>
+                    <a href="mailto:support@lethaboelectric.co.za">support@lethaboelectric.co.za</a>
+                    <p>Average response time: 2 business hours</p>
+                </div>
+                <div class="contact-option">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Phone Support</h3>
+                    <p>Call our support line during business hours:</p>
+                    <a href="tel:+27111234567">011 123 4567</a>
+                    <p>Monday-Friday: 8:00 AM - 5:00 PM</p>
+                </div>
+                <div class="contact-option">
+                    <i class="fas fa-comments"></i>
+                    <h3>Live Chat</h3>
+                    <p>Chat with a support agent in real-time:</p>
+                    <button id="liveChatBtn" class="btn btn-small">Start Live Chat</button>
+                    <p>Available Monday-Friday: 9:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lethabo Electrical Services</h3>
+                    <p>Powering your world with excellence since 2010. We provide reliable electrical services for residential and commercial clients throughout South Africa.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Home Wiring</a></li>
+                        <li><a href="services.html">Lighting Installation</a></li>
+                        <li><a href="services.html">Electrical Repairs</a></li>
+                        <li><a href="services.html">Office Systems</a></li>
+                        <li><a href="services.html">Solar Installation</a></li>
+                        <li><a href="services.html">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Main Street, Johannesburg, 2000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>011 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@lethaboelectric.co.za</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 8AM-5PM | Sat: 9AM-1PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lethabo Electrical Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ Accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // Toggle active class
+                    this.parentElement.classList.toggle('active');
+                    
+                    // Toggle answer visibility
+                    if (answer.style.maxHeight) {
+                        answer.style.maxHeight = null;
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+            
+            // Star rating functionality
+            const stars = document.querySelectorAll('.star');
+            const ratingValue = document.getElementById('ratingValue');
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    ratingValue.value = rating;
+                    
+                    // Update star appearance
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-rating') <= rating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                    
+                    // Clear rating error if present
+                    document.getElementById('ratingError').style.display = 'none';
+                });
+            });
+            
+            // Form validation and submission
+            const feedbackForm = document.getElementById('feedbackForm');
+            const feedbackSuccess = document.getElementById('feedbackSuccess');
+            
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateFeedbackForm()) {
+                    // Simulate form submission
+                    const submitBtn = document.getElementById('submitFeedback');
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call delay
+                    setTimeout(function() {
+                        // Show success message
+                        feedbackForm.style.display = 'none';
+                        feedbackSuccess.style.display = 'block';
+                        
+                        // Reset form after 5 seconds (optional)
+                        setTimeout(function() {
+                            feedbackForm.reset();
+                            feedbackForm.style.display = 'block';
+                            feedbackSuccess.style.display = 'none';
+                            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Feedback';
+                            submitBtn.disabled = false;
+                            
+                            // Reset stars
+                            stars.forEach(star => {
+                                star.classList.remove('active');
+                            });
+                            ratingValue.value = '';
+                        }, 5000);
+                    }, 1500);
+                }
+            });
+            
+            // Real-time validation
+            setupRealTimeValidation();
+            
+            // Live chat button
+            document.getElementById('liveChatBtn').addEventListener('click', function() {
+                alert('Live chat feature would open here. This is a demonstration.');
+            });
+        });
+        
+        function setupRealTimeValidation() {
+            const fields = ['feedbackName', 'feedbackEmail', 'feedbackType', 'feedbackMessage'];
+            
+            fields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element) {
+                    element.addEventListener('blur', function() {
+                        validateField(this.id);
+                    });
+                }
+            });
+        }
+        
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId.replace('feedback', '').toLowerCase() + 'Error');
+            
+            if (!field.value.trim()) {
+                showError(field, errorElement, 'This field is required');
+                return false;
+            }
+            
+            if (fieldId === 'feedbackEmail' && !isValidEmail(field.value)) {
+                showError(field, errorElement, 'Please enter a valid email address');
+                return false;
+            }
+            
+            hideError(field, errorElement);
+            return true;
+        }
+        
+        function validateFeedbackForm() {
+            const fields = ['feedbackName', 'feedbackEmail', 'feedbackType', 'feedbackMessage'];
+            let isValid = true;
+            
+            // Validate text fields
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            // Validate rating
+            const ratingValue = document.getElementById('ratingValue').value;
+            const ratingError = document.getElementById('ratingError');
+            
+            if (!ratingValue) {
+                ratingError.style.display = 'block';
+                isValid = false;
+            } else {
+                ratingError.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+        
+        function showError(field, errorElement, message) {
+            field.parentElement.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        function hideError(field, errorElement) {
+            field.parentElement.classList.remove('error');
+            errorElement.style.display = 'none';
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+    </script>
+</body>
+</html>

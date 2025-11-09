@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lethabo Electrical Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard">
+    <div class="dashboard-container">
+        <!-- Add this inside the header .container, after the nav -->
+<div class="header-actions">
+    <a href="login.html" class="btn btn-dashboard">
+        <i class="fas fa-user"></i>
+        Login
+    </a>
+</div>
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Lethabo Electrical</h2>
+                <p>Management Dashboard</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="active">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Job Scheduling</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-users"></i>
+                            <span>Customer CRM</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Billing & Invoicing</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-boxes"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Documents</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li><a href="login.html">Login</a></li> 
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="../images/user-avatar.jpg" alt="User Avatar">
+                    <div class="user-info">
+                        <h4>Admin User</h4>
+                        <p>admin@lethaboelectric.co.za</p>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+    <div class="user-profile">
+        <img src="../images/user-avatar.jpg" alt="User Avatar" id="dashboardUserAvatar">
+        <div class="user-info">
+            <h4 id="dashboardUserName">Loading...</h4>
+            <p id="dashboardUserEmail">Loading...</p>
+            <span class="user-role" id="dashboardUserRole">Customer</span>
+        </div>
+    </div>
+    <a href="#" class="logout-btn" id="dashboardLogout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+</div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard Overview</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> New Job
+                    </button>
+                </div>
+            </header>
+            
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Today's Schedule</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="widget-content">
+                        <div class="schedule-item">
+                            <div class="schedule-time">08:00 - 10:00</div>
+                            <div class="schedule-details">
+                                <h4>Residential Wiring</h4>
+                                <p>123 Main St, Johannesburg</p>
+                                <p class="customer">Thabo Mbeki</p>
+                            </div>
+                            <div class="schedule-status completed">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="schedule-item">
+                            <div class="schedule-time">11:00 - 13:00</div>
+                            <div class="schedule-details">
+                                <h4>Lighting Installation</h4>
+                                <p>456 Oak Ave, Sandton</p>
+                                <p class="customer">Nomsa Khumalo</p>
+                            </div>
+                            <div class="schedule-status in-progress">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- More schedule items -->
+                    </div>
+                </div>
+                
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Recent Customers</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="widget-content">
+                        <table class="customer-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Last Service</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Thabo Mbeki</td>
+                                    <td>071 234 5678<br>thabo@example.com</td>
+                                    <td>Residential Wiring<br>15 Jun 2023</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- More customer rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Inventory Status</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="widget-content">
+                        <div class="inventory-summary">
+                            <div class="inventory-item">
+                                <h4>Circuit Breakers</h4>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 45%;"></div>
+                                </div>
+                                <p>45/100 remaining</p>
+                            </div>
+                            
+                            <div class="inventory-item">
+                                <h4>LED Bulbs</h4>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 20%;"></div>
+                                </div>
+                                <p>20/100 remaining</p>
+                            </div>
+                            
+                            <!-- More inventory items -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="widget widget-full">
+                    <div class="widget-header">
+                        <h3>Recent Invoices</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="widget-content">
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>INV-2023-015</td>
+                                    <td>Thabo Mbeki</td>
+                                    <td>15 Jun 2023</td>
+                                    <td>R2,450.00</td>
+                                    <td><span class="status paid">Paid</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-print"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-envelope"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- More invoice rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/auth-system.js"></script>
+</body>
+
+</html>
+

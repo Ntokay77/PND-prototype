@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Lethabo Electrical Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .service-card p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .service-price {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .custom-service {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .custom-service h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .custom-service textarea {
+            width: 100%;
+            max-width: 600px;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            resize: vertical;
+        }
+        
+        .custom-service .btn {
+            background: #e74c3c;
+        }
+        
+        .custom-service .btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Lethabo Electrical Services</h1>
+                <p>Powering your world with excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="jobs.html">Job Apply</a></li>
+                    <li><a href="contractors.html">Find a Contractor</a></li>
+                    <li><a href="support.html">Support & Help</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Electrical Services</h1>
+            <p>Professional solutions for all your electrical needs</p>
+        </div>
+    </section>
+
+    <section class="services-detail">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Home Wiring -->
+                <div class="service-card">
+                    <img src="images/home-wiring.jpg" alt="Home Wiring" class="service-image">
+                    <h3>Home Wiring</h3>
+                    <p>Complete home wiring solutions including new construction and upgrades</p>
+                    <div class="service-price">From R1500</div>
+                    <a href="booking.html?service=Home Wiring" class="btn">Book Now</a>
+                </div>
+
+                <!-- Lighting Installation -->
+                <div class="service-card">
+                    <img src="images/lighting-installation.jpg" alt="Lighting Installation" class="service-image">
+                    <h3>Lighting Installation</h3>
+                    <p>Professional lighting solutions for indoor and outdoor spaces</p>
+                    <div class="service-price">From R800</div>
+                    <a href="booking.html?service=Lighting Installation" class="btn">Book Now</a>
+                </div>
+
+                <!-- Electrical Repairs -->
+                <div class="service-card">
+                    <img src="images/electrical-repairs.jpg" alt="Electrical Repairs" class="service-image">
+                    <h3>Electrical Repairs</h3>
+                    <p>Diagnosis and repair of all electrical issues</p>
+                    <div class="service-price">From R600</div>
+                    <a href="booking.html?service=Electrical Repairs" class="btn">Book Now</a>
+                </div>
+
+                <!-- Office Electrical Systems -->
+                <div class="service-card">
+                    <img src="images/office-electrical.jpg" alt="Office Electrical Systems" class="service-image">
+                    <h3>Office Electrical Systems</h3>
+                    <p>Complete electrical solutions for office buildings</p>
+                    <div class="service-price">From R2500</div>
+                    <a href="booking.html?service=Office Electrical Systems" class="btn">Book Now</a>
+                </div>
+
+                <!-- Retail Store Wiring -->
+                <div class="service-card">
+                    <img src="images/retail-wiring.jpg" alt="Retail Store Wiring" class="service-image">
+                    <h3>Retail Store Wiring</h3>
+                    <p>Specialized electrical solutions for retail environments</p>
+                    <div class="service-price">From R3000</div>
+                    <a href="booking.html?service=Retail Store Wiring" class="btn">Book Now</a>
+                </div>
+
+                <!-- Factory Electrical Systems -->
+                <div class="service-card">
+                    <img src="images/factory-electrical.jpg" alt="Factory Electrical Systems" class="service-image">
+                    <h3>Factory Electrical Systems</h3>
+                    <p>Robust electrical solutions for industrial facilities</p>
+                    <div class="service-price">From R5000</div>
+                    <a href="booking.html?service=Factory Electrical Systems" class="btn">Book Now</a>
+                </div>
+
+                <!-- Solar Panel Installation -->
+                <div class="service-card">
+                    <img src="images/solar-installation.jpg" alt="Solar Panel Installation" class="service-image">
+                    <h3>Solar Panel Installation</h3>
+                    <p>Professional solar energy system installation</p>
+                    <div class="service-price">From R15000</div>
+                    <a href="booking.html?service=Solar Panel Installation" class="btn">Book Now</a>
+                </div>
+
+                <!-- Electrical Maintenance -->
+                <div class="service-card">
+                    <img src="images/electrical-maintenance.jpg" alt="Electrical Maintenance" class="service-image">
+                    <h3>Electrical Maintenance</h3>
+                    <p>Regular maintenance and inspection services</p>
+                    <div class="service-price">From R450</div>
+                    <a href="booking.html?service=Electrical Maintenance" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Custom Service Section -->
+            <div class="custom-service">
+                <h3>Custom Service</h3>
+                <p>Describe your specific electrical service needs</p>
+                <textarea id="customServiceDescription" placeholder="Describe your electrical service needs in detail..."></textarea>
+                <br>
+                <a href="booking.html?service=Custom Service" class="btn" onclick="setCustomService()">Book Custom Service</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lethabo Electrical Services</h3>
+                    <p>Powering your world with excellence since 2010. We provide reliable electrical services for residential and commercial clients throughout South Africa.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Home Wiring</a></li>
+                        <li><a href="services.html">Lighting Installation</a></li>
+                        <li><a href="services.html">Electrical Repairs</a></li>
+                        <li><a href="services.html">Office Systems</a></li>
+                        <li><a href="services.html">Solar Installation</a></li>
+                        <li><a href="services.html">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Main Street, Johannesburg, 2000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>011 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@lethaboelectric.co.za</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 8AM-5PM | Sat: 9AM-1PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lethabo Electrical Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom service function
+        function setCustomService() {
+            const customDescription = document.getElementById('customServiceDescription').value;
+            if (customDescription.trim() !== '') {
+                // Store the custom description in localStorage to pass to booking page
+                localStorage.setItem('customServiceDescription', customDescription);
+            }
+        }
+        
+        // Load custom description if returning from booking page
+        window.addEventListener('load', function() {
+            const savedDescription = localStorage.getItem('customServiceDescription');
+            if (savedDescription) {
+                document.getElementById('customServiceDescription').value = savedDescription;
+                localStorage.removeItem('customServiceDescription');
+            }
+        });
+    </script>
+</body>
+</html>

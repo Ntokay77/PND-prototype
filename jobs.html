@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Lethabo Electrical Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .job-full-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .job-full-details.active {
+            display: block;
+        }
+        
+        .header-actions {
+            display: none;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <!-- Login button removed as requested -->
+            <div class="header-actions">
+                <!-- Login button removed -->
+            </div>
+            <div class="logo">
+                <h1>Lethabo Electrical Services</h1>
+                <p>Powering your world with excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="jobs.html" class="active">Job Apply</a></li>
+                    <li><a href="contractors.html">Find a Contractor</a></li>
+                    <li><a href="support.html">Support & Help</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Join Our Team</h1>
+            <p>Build your career with Lethabo Electrical Services</p>
+        </div>
+    </section>
+
+    <section class="jobs-intro">
+        <div class="container">
+            <h2>Why Work With Us?</h2>
+            <p>At Lethabo Electrical Services, we believe our employees are our greatest asset. We offer competitive compensation, ongoing training, and opportunities for career growth in the electrical industry.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Training & Development</h3>
+                    <p>Continuous learning opportunities to advance your skills</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-medal"></i>
+                    <h3>Competitive Pay</h3>
+                    <p>Industry-leading wages and benefits package</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Health Benefits</h3>
+                    <p>Medical, dental, and retirement plans</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-users"></i>
+                    <h3>Great Team</h3>
+                    <p>Work with skilled professionals in a supportive environment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="current-openings">
+        <div class="container">
+            <h2>Current Job Openings</h2>
+            
+            <div class="job-listing">
+                <div class="job-header">
+                    <h3>Licensed Electrician</h3>
+                    <span class="job-type">Full-time</span>
+                </div>
+                <div class="job-details">
+                    <p><strong>Location:</strong> Johannesburg & Surrounding Areas</p>
+                    <p><strong>Experience:</strong> Minimum 3 years</p>
+                    <p><strong>Requirements:</strong> Valid Wireman's License, Driver's License, Own Transportation</p>
+                    <button class="btn btn-view-details" data-job="1">View Details</button>
+                </div>
+                <div class="job-full-details" id="job-details-1">
+                    <h4>Job Description:</h4>
+                    <p>We are seeking a skilled Licensed Electrician to join our team. The ideal candidate will have experience in residential and commercial electrical systems, with a strong commitment to safety and quality workmanship.</p>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Install, maintain, and repair electrical wiring, equipment, and fixtures</li>
+                        <li>Ensure work is in accordance with relevant codes</li>
+                        <li>Diagnose malfunctioning systems and components</li>
+                        <li>Inspect electrical systems and components to identify hazards</li>
+                        <li>Provide excellent customer service</li>
+                    </ul>
+                    
+                    <h4>Qualifications:</h4>
+                    <ul>
+                        <li>Valid Wireman's License (Installation or Master)</li>
+                        <li>Minimum 3 years experience</li>
+                        <li>Knowledge of national and local electrical codes</li>
+                        <li>Ability to read technical diagrams and blueprints</li>
+                        <li>Strong problem-solving skills</li>
+                    </ul>
+                    
+                    <a href="#apply-now" class="btn btn-apply" data-job-title="Licensed Electrician">Apply Now</a>
+                </div>
+            </div>
+            
+            <div class="job-listing">
+                <div class="job-header">
+                    <h3>Electrical Apprentice</h3>
+                    <span class="job-type">Full-time</span>
+                </div>
+                <div class="job-details">
+                    <p><strong>Location:</strong> Pretoria Area</p>
+                    <p><strong>Experience:</strong> Entry Level</p>
+                    <p><strong>Requirements:</strong> Technical Training, Willingness to Learn</p>
+                    <button class="btn btn-view-details" data-job="2">View Details</button>
+                </div>
+                <div class="job-full-details" id="job-details-2">
+                    <h4>Job Description:</h4>
+                    <p>We're looking for motivated individuals to join our apprenticeship program. This is an excellent opportunity to learn the electrical trade from experienced professionals while earning a salary.</p>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Assist licensed electricians with installations and repairs</li>
+                        <li>Learn to read blueprints and technical diagrams</li>
+                        <li>Maintain tools and equipment</li>
+                        <li>Follow all safety protocols</li>
+                        <li>Complete required classroom training</li>
+                    </ul>
+                    
+                    <h4>Qualifications:</h4>
+                    <ul>
+                        <li>High school diploma or equivalent</li>
+                        <li>Technical training in electrical systems preferred</li>
+                        <li>Strong work ethic and willingness to learn</li>
+                        <li>Ability to follow instructions carefully</li>
+                        <li>Basic math skills</li>
+                    </ul>
+                    
+                    <a href="#apply-now" class="btn btn-apply" data-job-title="Electrical Apprentice">Apply Now</a>
+                </div>
+            </div>
+            
+            <div class="job-listing">
+                <div class="job-header">
+                    <h3>Solar Installation Technician</h3>
+                    <span class="job-type">Full-time</span>
+                </div>
+                <div class="job-details">
+                    <p><strong>Location:</strong> Gauteng Province</p>
+                    <p><strong>Experience:</strong> 2+ years in solar installations</p>
+                    <p><strong>Requirements:</strong> Solar Certification, Physical Fitness</p>
+                    <button class="btn btn-view-details" data-job="3">View Details</button>
+                </div>
+                <div class="job-full-details" id="job-details-3">
+                    <h4>Job Description:</h4>
+                    <p>Join our growing renewable energy team as a Solar Installation Technician. This position involves installing solar PV systems for residential and commercial properties.</p>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Install solar panels and related equipment</li>
+                        <li>Assemble mounting systems and racking</li>
+                        <li>Connect PV systems to the electrical grid</li>
+                        <li>Perform system testing and commissioning</li>
+                        <li>Educate customers on system operation</li>
+                    </ul>
+                    
+                    <h4>Qualifications:</h4>
+                    <ul>
+                        <li>2+ years solar installation experience</li>
+                        <li>Solar PV installation certification preferred</li>
+                        <li>Knowledge of electrical systems and roofing</li>
+                        <li>Ability to work at heights and in various weather conditions</li>
+                        <li>Strong attention to detail</li>
+                    </ul>
+                    
+                    <a href="#apply-now" class="btn btn-apply" data-job-title="Solar Installation Technician">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="application-form" id="apply-now">
+        <div class="container">
+            <h2>Application Form</h2>
+            <form id="jobApplicationForm" enctype="multipart/form-data">
+                <input type="hidden" id="positionApplied" name="positionApplied" value="">
+                
+                <div class="form-group">
+                    <label for="applicantName">Full Name</label>
+                    <input type="text" id="applicantName" name="applicantName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantEmail">Email Address</label>
+                        <input type="email" id="applicantEmail" name="applicantEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="applicantPhone">Phone Number</label>
+                        <input type="tel" id="applicantPhone" name="applicantPhone" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantAddress">Address</label>
+                    <input type="text" id="applicantAddress" name="applicantAddress" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantCity">City</label>
+                        <input type="text" id="applicantCity" name="applicantCity" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="applicantZip">Postal Code</label>
+                        <input type="text" id="applicantZip" name="applicantZip" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantExperience">Years of Experience</label>
+                    <select id="applicantExperience" name="applicantExperience" required>
+                        <option value="">Select</option>
+                        <option value="0-1">0-1 years</option>
+                        <option value="1-3">1-3 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="5+">5+ years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantEducation">Highest Education Level</label>
+                    <select id="applicantEducation" name="applicantEducation" required>
+                        <option value="">Select</option>
+                        <option value="highschool">High School</option>
+                        <option value="diploma">Diploma/Certificate</option>
+                        <option value="bachelors">Bachelor's Degree</option>
+                        <option value="masters">Master's Degree</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantResume">Upload Resume (PDF or DOCX)</label>
+                    <input type="file" id="applicantResume" name="applicantResume" accept=".pdf,.doc,.docx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantCover">Cover Letter (Optional)</label>
+                    <textarea id="applicantCover" name="applicantCover" rows="5"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <input type="checkbox" id="applicantConsent" name="applicantConsent" required>
+                    <label for="applicantConsent">I consent to Lethabo Electrical Services processing my personal data for recruitment purposes.</label>
+                </div>
+                
+                <button type="submit" class="btn">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lethabo Electrical Services</h3>
+                    <p>Powering your world with excellence since 2010. We provide reliable electrical services for residential and commercial clients throughout South Africa.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Residential Electrical</a></li>
+                        <li><a href="services.html">Commercial Electrical</a></li>
+                        <li><a href="services.html">Solar Installations</a></li>
+                        <li><a href="services.html">Emergency Repairs</a></li>
+                        <li><a href="services.html">Electrical Inspections</a></li>
+                        <li><a href="services.html">Maintenance Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Main Street, Johannesburg, 2000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>011 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@lethaboelectric.co.za</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 8AM-5PM | Sat: 9AM-1PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lethabo Electrical Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Job details toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // View Details button functionality
+            const viewDetailsButtons = document.querySelectorAll('.btn-view-details');
+            
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job');
+                    const jobDetails = document.getElementById(`job-details-${jobId}`);
+                    
+                    // Toggle the active class to show/hide details
+                    jobDetails.classList.toggle('active');
+                    
+                    // Update button text
+                    if (jobDetails.classList.contains('active')) {
+                        this.textContent = 'Hide Details';
+                    } else {
+                        this.textContent = 'View Details';
+                    }
+                });
+            });
+            
+            // Apply Now button functionality
+            const applyButtons = document.querySelectorAll('.btn-apply');
+            
+            applyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const jobTitle = this.getAttribute('data-job-title');
+                    document.getElementById('positionApplied').value = jobTitle;
+                    
+                    // Scroll to the application form
+                    document.getElementById('apply-now').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Form validation
+            const form = document.getElementById('jobApplicationForm');
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate required fields
+                const requiredFields = [
+                    'applicantName',
+                    'applicantEmail',
+                    'applicantPhone',
+                    'applicantAddress',
+                    'applicantCity',
+                    'applicantZip',
+                    'applicantExperience',
+                    'applicantEducation',
+                    'applicantResume'
+                ];
+                
+                requiredFields.forEach(fieldId => {
+                    const element = document.getElementById(fieldId);
+                    if (!element.value) {
+                        isValid = false;
+                        element.style.borderColor = '#ff6b6b';
+                    } else {
+                        element.style.borderColor = '';
+                    }
+                });
+                
+                // Validate email format
+                const email = document.getElementById('applicantEmail');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.value && !emailRegex.test(email.value)) {
+                    isValid = false;
+                    email.style.borderColor = '#ff6b6b';
+                }
+                
+                // Validate consent checkbox
+                const consent = document.getElementById('applicantConsent');
+                if (!consent.checked) {
+                    isValid = false;
+                    consent.style.outline = '2px solid #ff6b6b';
+                } else {
+                    consent.style.outline = 'none';
+                }
+                
+                // If form is valid, submit it
+                if (isValid) {
+                    alert('Application submitted successfully!');
+                    form.reset();
+                } else {
+                    alert('Please fill in all required fields correctly.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

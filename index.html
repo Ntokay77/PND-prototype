@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lethabo Electrical Services - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles for the auth modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .close-modal:hover {
+            color: #ff9900;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: #777;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: #ff9900;
+            border-bottom-color: #ff9900;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #232f3e;
+        }
+
+        .auth-form p {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .form-options a {
+            color: #ff9900;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #f0c14b;
+            color: #131921;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-auth:hover {
+            background-color: #ff9900;
+            color: white;
+        }
+
+        /* Login Status Bar */
+        .login-status-bar {
+            background: linear-gradient(135deg, #f0c14b, #ff9900);
+            color: #131921;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-status-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-welcome {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .user-welcome i {
+            font-size: 1.2rem;
+        }
+
+        .login-status-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Login Prompt Section */
+        .login-prompt {
+            background-color: #232f3e;
+            color: white;
+            padding: 40px 0;
+        }
+
+        .login-prompt-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .login-prompt-text h2 {
+            margin-bottom: 10px;
+            color: #f0c14b;
+        }
+
+        .login-prompt-text p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .login-prompt-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #f0c14b;
+            color: #131921;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff9900;
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f0c14b;
+            color: #f0c14b;
+        }
+
+        .btn-outline:hover {
+            background-color: #f0c14b;
+            color: #131921;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 300px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .notification-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .notification-error {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .notification-info {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .notification-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Service Card Protected State */
+        .service-card.protected {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card.protected::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card.protected:hover::after {
+            content: 'Login Required';
+            opacity: 1;
+        }
+
+        .service-card:not(.protected):hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Protected Button State */
+        .btn.protected {
+            position: relative;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .btn.protected:hover {
+            opacity: 0.8;
+        }
+
+        /* Service Details Modal */
+        .service-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .service-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .service-modal-header h2 {
+            color: #232f3e;
+            margin: 0;
+        }
+
+        .service-modal-body {
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features li:before {
+            content: '✓';
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .service-modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Quote Form Modal */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote-modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .quote-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .quote-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #232f3e;
+        }
+
+        .quote-form input,
+        .quote-form select,
+        .quote-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .quote-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-status-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .login-prompt-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .login-prompt-actions {
+                justify-content: center;
+            }
+            
+            .auth-modal-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+
+            .service-modal-content,
+            .quote-modal-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+
+            .service-modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Lethabo Electrical Services</h1>
+                <p>Powering your world with excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#" class="protected-nav">Services</a></li>
+                    <li><a href="#" class="protected-nav">About Us</a></li>
+                    <li><a href="#" class="protected-nav">Contact Us</a></li>
+                    <li><a href="#" class="protected-nav">Job Apply</a></li>
+                    <li><a href="#" class="protected-nav">Find a Contractor</a></li>
+                    <li><a href="#" class="protected-nav">Support & Help</a></li>
+                    <!-- Login/Logout will be added dynamically -->
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Status Bar -->
+    <div class="login-status-bar" id="loginStatusBar" style="display: none;">
+        <div class="container">
+            <div class="login-status-content">
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Welcome back, <strong id="welcomeUserName">User</strong>!</span>
+                </div>
+                <div class="login-status-actions">
+                    <a href="dashboard.html" class="btn btn-small">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <button class="btn btn-small btn-outline logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Registration Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="login-form">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox" name="remember">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-auth">Sign In</button>
+                </form>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="auth-form" id="register-form">
+                <h2>Create Account</h2>
+                <p>Join us today</p>
+                
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="registerFirstName" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="registerLastName" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="tel" id="registerPhone" placeholder="Phone Number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <select id="registerUserType" required>
+                            <option value="">Select Account Type</option>
+                            <option value="customer">Customer</option>
+                            <option value="contractor">Contractor</option>
+                            <option value="employee">Employee</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="terms" required>
+                            I agree to the Terms & Privacy Policy
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-auth">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div class="service-modal" id="serviceModal">
+        <div class="service-modal-content">
+            <div class="service-modal-header">
+                <h2 id="serviceModalTitle">Service Details</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="service-modal-body">
+                <div id="serviceModalContent">
+                    <!-- Service content will be loaded here -->
+                </div>
+            </div>
+            <div class="service-modal-actions">
+                <button class="btn btn-outline close-service-modal">Close</button>
+                <button class="btn btn-primary get-quote-from-service">Get Quote</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Form Modal -->
+    <div class="quote-modal" id="quoteModal">
+        <div class="quote-modal-content">
+            <div class="service-modal-header">
+                <h2>Get a Free Quote</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="quoteForm" class="quote-form">
+                <div class="form-group">
+                    <label for="quoteService">Service Needed</label>
+                    <input type="text" id="quoteService" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quoteName">Full Name</label>
+                        <input type="text" id="quoteName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quotePhone">Phone Number</label>
+                        <input type="tel" id="quotePhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="quoteEmail">Email Address</label>
+                    <input type="email" id="quoteEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="quoteAddress">Service Address</label>
+                    <input type="text" id="quoteAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="quoteDetails">Project Details</label>
+                    <textarea id="quoteDetails" placeholder="Please describe your electrical needs..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="quoteUrgency">Urgency</label>
+                    <select id="quoteUrgency" required>
+                        <option value="">Select urgency</option>
+                        <option value="routine">Routine (Within 2 weeks)</option>
+                        <option value="soon">Soon (Within 1 week)</option>
+                        <option value="urgent">Urgent (Within 48 hours)</option>
+                        <option value="emergency">Emergency (Immediate)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-auth">Submit Quote Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Prompt Section -->
+    <section class="login-prompt" id="loginPrompt">
+        <div class="container">
+            <div class="login-prompt-content">
+                <div class="login-prompt-text">
+                    <h2>Login Required to Access Services</h2>
+                    <p>Please login or create an account to access our electrical services, book appointments, and manage your projects</p>
+                </div>
+                <div class="login-prompt-actions">
+                    <button class="btn btn-primary login-trigger">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                    <button class="btn btn-outline register-trigger">
+                        <i class="fas fa-user-plus"></i>
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Professional Electrical Services</h2>
+            <p>24/7 emergency services | Licensed electricians | Quality workmanship</p>
+            <button class="btn get-quote-btn protected">Get a Free Quote</button>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card protected" data-service="residential-wiring">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Residential Wiring</h3>
+                    <p>Complete home electrical solutions including installations, repairs, and upgrades.</p>
+                </div>
+                <div class="service-card protected" data-service="commercial-electrical">
+                    <i class="fas fa-industry"></i>
+                    <h3>Commercial Electrical</h3>
+                    <p>Electrical systems for businesses, offices, and commercial properties.</p>
+                </div>
+                <div class="service-card protected" data-service="solar-installations">
+                    <i class="fas fa-solar-panel"></i>
+                    <h3>Solar Installations</h3>
+                    <p>Eco-friendly solar power solutions for homes and businesses.</p>
+                </div>
+                <div class="service-card protected" data-service="maintenance">
+                    <i class="fas fa-tools"></i>
+                    <h3>Maintenance</h3>
+                    <p>Regular maintenance and safety inspections to prevent electrical issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency">
+        <div class="container">
+            <div class="emergency-content">
+                <h2>24/7 Emergency Services</h2>
+                <p>Electrical emergencies can happen anytime. We're available round the clock to ensure your safety.</p>
+                <a href="tel:+27111234567" class="btn btn-emergency"><i class="fas fa-phone"></i> Call Now: 011 123 4567</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p>"Lethabo Electrical fixed our faulty wiring quickly and professionally. Highly recommended!"</p>
+                    <h4>- Thabo M.</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"The team installed solar panels at our home and we've been saving on electricity ever since."</p>
+                    <h4>- Sarah K.</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"Prompt response to our emergency call at 2 AM. These guys are lifesavers!"</p>
+                    <h4>- James L.</h4>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Lethabo Electrical</h3>
+                    <p>Providing quality electrical services since 2010. Licensed, insured, and committed to excellence.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#" class="protected-nav">About Us</a></li>
+                        <li><a href="#" class="protected-nav">Contact Us</a></li>
+                        <li><a href="#" class="protected-nav">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#" class="protected-nav">Residential</a></li>
+                        <li><a href="#" class="protected-nav">Commercial</a></li>
+                        <li><a href="#" class="protected-nav">Solar Power</a></li>
+                        <li><a href="#" class="protected-nav">Emergency Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main St, Johannesburg</p>
+                    <p><i class="fas fa-phone"></i> 011 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@lethaboelectric.co.za</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lethabo Electrical Services. All Rights Reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Service Data
+        const servicesData = {
+            'residential-wiring': {
+                title: 'Residential Wiring',
+                description: 'Complete home electrical solutions including installations, repairs, and upgrades for residential properties.',
+                features: [
+                    'Complete home wiring installation',
+                    'Circuit breaker panel upgrades',
+                    'GFCI outlet installation',
+                    'Lighting circuit installation',
+                    'Code compliance inspections',
+                    'Electrical safety upgrades',
+                    'Smart home integration',
+                    'Backup generator installation'
+                ],
+                price: 'From R1,500'
+            },
+            'commercial-electrical': {
+                title: 'Commercial Electrical',
+                description: 'Professional electrical systems for businesses, offices, and commercial properties.',
+                features: [
+                    'Commercial lighting systems',
+                    'Three-phase power installation',
+                    'Data and communication wiring',
+                    'Emergency lighting systems',
+                    'Power distribution panels',
+                    'Motor control centers',
+                    'Energy management systems',
+                    'Regular maintenance contracts'
+                ],
+                price: 'From R5,000'
+            },
+            'solar-installations': {
+                title: 'Solar Installations',
+                description: 'Eco-friendly solar power solutions for homes and businesses to reduce electricity costs.',
+                features: [
+                    'Solar panel installation',
+                    'Battery storage systems',
+                    'Grid-tied systems',
+                    'Off-grid solutions',
+                    'Solar water heating',
+                    'System monitoring',
+                    'Maintenance services',
+                    'Government rebate assistance'
+                ],
+                price: 'From R25,000'
+            },
+            'maintenance': {
+                title: 'Electrical Maintenance',
+                description: 'Regular maintenance and safety inspections to prevent electrical issues and ensure safety.',
+                features: [
+                    'Electrical safety inspections',
+                    'Preventive maintenance',
+                    'Fault finding and repairs',
+                    'Thermal imaging scans',
+                    'Load testing',
+                    'Emergency repair services',
+                    'Compliance certificates',
+                    '24/7 emergency support'
+                ],
+                price: 'From R800'
+            }
+        };
+
+        // Simple Authentication System
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize demo users
+            if (!localStorage.getItem('demoUsersCreated')) {
+                const demoUsers = [
+                    {
+                        id: 1,
+                        firstName: 'John',
+                        lastName: 'Doe',
+                        email: 'john@example.com',
+                        phone: '0712345678',
+                        userType: 'customer',
+                        password: 'password123'
+                    },
+                    {
+                        id: 2,
+                        firstName: 'Sarah',
+                        lastName: 'Smith',
+                        email: 'sarah@example.com',
+                        phone: '0723456789',
+                        userType: 'contractor',
+                        password: 'password123'
+                    }
+                ];
+                localStorage.setItem('registeredUsers', JSON.stringify(demoUsers));
+                localStorage.setItem('demoUsersCreated', 'true');
+            }
+
+            // Check authentication status
+            checkAuthStatus();
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initialize testimonial slider
+            initTestimonialSlider();
+
+            function checkAuthStatus() {
+                const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+                
+                if (isLoggedIn) {
+                    showLoggedInState();
+                } else {
+                    showLoggedOutState();
+                }
+            }
+
+            function showLoggedInState() {
+                // Hide login prompt
+                const loginPrompt = document.getElementById('loginPrompt');
+                if (loginPrompt) loginPrompt.style.display = 'none';
+
+                // Show welcome bar
+                const loginStatusBar = document.getElementById('loginStatusBar');
+                if (loginStatusBar) loginStatusBar.style.display = 'block';
+
+                // Update user info
+                const userEmail = localStorage.getItem('userEmail');
+                const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                const currentUser = users.find(user => user.email === userEmail);
+                
+                if (currentUser) {
+                    const welcomeName = document.getElementById('welcomeUserName');
+                    if (welcomeName) welcomeName.textContent = currentUser.firstName;
+                }
+
+                // Enable all protected elements
+                enableProtectedElements();
+
+                // Update navigation
+                updateNavigation(true);
+            }
+
+            function showLoggedOutState() {
+                // Show login prompt
+                const loginPrompt = document.getElementById('loginPrompt');
+                if (loginPrompt) loginPrompt.style.display = 'block';
+
+                // Hide welcome bar
+                const loginStatusBar = document.getElementById('loginStatusBar');
+                if (loginStatusBar) loginStatusBar.style.display = 'none';
+
+                // Disable all protected elements
+                disableProtectedElements();
+
+                // Update navigation
+                updateNavigation(false);
+            }
+
+            function enableProtectedElements() {
+                // Remove protected class from service cards
+                const serviceCards = document.querySelectorAll('.service-card.protected');
+                serviceCards.forEach(card => {
+                    card.classList.remove('protected');
+                    card.style.cursor = 'pointer';
+                });
+
+                // Remove protected class from buttons
+                const protectedButtons = document.querySelectorAll('.btn.protected');
+                protectedButtons.forEach(button => {
+                    button.classList.remove('protected');
+                    button.style.cursor = 'pointer';
+                });
+
+                // Enable navigation links
+                const navLinks = document.querySelectorAll('.protected-nav');
+                navLinks.forEach(link => {
+                    link.classList.remove('protected-nav');
+                    link.removeAttribute('href', '#');
+                    // Set actual hrefs (you can update these to your actual page URLs)
+                    const text = link.textContent.toLowerCase();
+                    if (text.includes('services')) link.href = 'services.html';
+                    else if (text.includes('about')) link.href = 'about.html';
+                    else if (text.includes('contact')) link.href = 'contact.html';
+                    else if (text.includes('job') || text.includes('career')) link.href = 'jobs.html';
+                    else if (text.includes('contractor')) link.href = 'contractors.html';
+                    else if (text.includes('support') || text.includes('help')) link.href = 'support.html';
+                });
+
+                // Enable footer links
+                const footerLinks = document.querySelectorAll('.footer-col a.protected-nav');
+                footerLinks.forEach(link => {
+                    link.classList.remove('protected-nav');
+                    link.removeAttribute('href', '#');
+                    // Set actual hrefs
+                    const text = link.textContent.toLowerCase();
+                    if (text.includes('services') || text.includes('residential') || text.includes('commercial') || text.includes('solar') || text.includes('emergency')) {
+                        link.href = 'services.html';
+                    } else if (text.includes('about')) {
+                        link.href = 'about.html';
+                    } else if (text.includes('contact')) {
+                        link.href = 'contact.html';
+                    } else if (text.includes('career')) {
+                        link.href = 'jobs.html';
+                    }
+                });
+            }
+
+            function disableProtectedElements() {
+                // Add protected class to service cards
+                const serviceCards = document.querySelectorAll('.service-card');
+                serviceCards.forEach(card => {
+                    card.classList.add('protected');
+                    card.style.cursor = 'pointer';
+                });
+
+                // Add protected class to buttons
+                const quoteButton = document.querySelector('.get-quote-btn');
+                if (quoteButton) quoteButton.classList.add('protected');
+
+                // Disable navigation links
+                const navLinks = document.querySelectorAll('nav ul li:not(:first-child) a');
+                navLinks.forEach(link => {
+                    if (!link.classList.contains('protected-nav')) {
+                        link.classList.add('protected-nav');
+                        link.href = '#';
+                    }
+                });
+
+                // Disable footer service links
+                const footerServiceLinks = document.querySelectorAll('.footer-col ul li a');
+                footerServiceLinks.forEach(link => {
+                    if (link.getAttribute('href') !== 'index.html' && !link.classList.contains('protected-nav')) {
+                        link.classList.add('protected-nav');
+                        link.href = '#';
+                    }
+                });
+            }
+
+            function updateNavigation(isLoggedIn) {
+                const nav = document.querySelector('nav ul');
+                if (!nav) return;
+
+                // Remove existing auth links
+                const existingAuthLinks = nav.querySelectorAll('.nav-auth-link');
+                existingAuthLinks.forEach(link => link.remove());
+
+                if (isLoggedIn) {
+                    // Add dashboard and logout links
+                    const dashboardLi = document.createElement('li');
+                    dashboardLi.className = 'nav-auth-link';
+                    dashboardLi.innerHTML = '<a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>';
+                    
+                    const logoutLi = document.createElement('li');
+                    logoutLi.className = 'nav-auth-link';
+                    logoutLi.innerHTML = '<a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>';
+                    
+                    nav.appendChild(dashboardLi);
+                    nav.appendChild(logoutLi);
+                } else {
+                    // Add login link
+                    const loginLi = document.createElement('li');
+                    loginLi.className = 'nav-auth-link';
+                    loginLi.innerHTML = '<a href="#" class="login-trigger-nav"><i class="fas fa-sign-in-alt"></i> Login</a>';
+                    nav.appendChild(loginLi);
+                }
+            }
+
+            function setupEventListeners() {
+                // Modal triggers
+                document.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('login-trigger') || 
+                        e.target.classList.contains('login-trigger-nav') ||
+                        e.target.closest('.login-trigger') ||
+                        e.target.closest('.login-trigger-nav')) {
+                        e.preventDefault();
+                        showAuthModal('login');
+                    }
+
+                    if (e.target.classList.contains('register-trigger') ||
+                        e.target.closest('.register-trigger')) {
+                        e.preventDefault();
+                        showAuthModal('register');
+                    }
+
+                    if (e.target.classList.contains('logout-link') ||
+                        e.target.closest('.logout-link') ||
+                        e.target.classList.contains('logout-btn')) {
+                        e.preventDefault();
+                        logout();
+                    }
+                });
+
+                // Service cards functionality
+                document.addEventListener('click', function(e) {
+                    const serviceCard = e.target.closest('.service-card');
+                    if (serviceCard) {
+                        if (serviceCard.classList.contains('protected')) {
+                            e.preventDefault();
+                            showAuthModal('login');
+                            showNotification('Please login to view service details', 'warning');
+                        } else {
+                            const serviceId = serviceCard.getAttribute('data-service');
+                            showServiceModal(serviceId);
+                        }
+                    }
+
+                    // Get Quote button
+                    if (e.target.classList.contains('get-quote-btn') || 
+                        e.target.closest('.get-quote-btn')) {
+                        if (e.target.classList.contains('protected') || e.target.closest('.protected')) {
+                            e.preventDefault();
+                            showAuthModal('login');
+                            showNotification('Please login to get a free quote', 'warning');
+                        } else {
+                            e.preventDefault();
+                            showQuoteModal();
+                        }
+                    }
+
+                    // Get Quote from service modal
+                    if (e.target.classList.contains('get-quote-from-service') || 
+                        e.target.closest('.get-quote-from-service')) {
+                        e.preventDefault();
+                        hideServiceModal();
+                        showQuoteModal();
+                    }
+
+                    // Protected navigation links
+                    if (e.target.classList.contains('protected-nav') ||
+                        e.target.closest('.protected-nav')) {
+                        e.preventDefault();
+                        showAuthModal('login');
+                        showNotification('Please login to access this page', 'warning');
+                    }
+                });
+
+                // Modal close functionality
+                document.addEventListener('click', function(e) {
+                    // Auth modal
+                    if (e.target.classList.contains('close-modal') || 
+                        e.target.id === 'authModal') {
+                        hideAuthModal();
+                    }
+
+                    // Service modal
+                    if (e.target.classList.contains('close-service-modal') ||
+                        e.target.closest('.close-service-modal') ||
+                        e.target.id === 'serviceModal') {
+                        hideServiceModal();
+                    }
+
+                    // Quote modal
+                    if (e.target.id === 'quoteModal') {
+                        hideQuoteModal();
+                    }
+                });
+
+                // Tab switching
+                document.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('auth-tab')) {
+                        const targetTab = e.target.getAttribute('data-tab');
+                        switchTab(targetTab);
+                    }
+                });
+
+                // Form submissions
+                const loginForm = document.getElementById('loginForm');
+                const registerForm = document.getElementById('registerForm');
+                const quoteForm = document.getElementById('quoteForm');
+
+                if (loginForm) {
+                    loginForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        handleLogin();
+                    });
+                }
+
+                if (registerForm) {
+                    registerForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        handleRegister();
+                    });
+                }
+
+                if (quoteForm) {
+                    quoteForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        handleQuoteSubmission();
+                    });
+                }
+
+                // Emergency call button
+                const emergencyBtn = document.querySelector('.btn-emergency');
+                if (emergencyBtn) {
+                    emergencyBtn.addEventListener('click', function(e) {
+                        // This will work even without login
+                        showNotification('Calling emergency line...', 'info');
+                        // In a real app, this would actually call the number
+                    });
+                }
+            }
+
+            function showServiceModal(serviceId) {
+                const service = servicesData[serviceId];
+                if (!service) return;
+
+                const modal = document.getElementById('serviceModal');
+                const title = document.getElementById('serviceModalTitle');
+                const content = document.getElementById('serviceModalContent');
+
+                title.textContent = service.title;
+                content.innerHTML = `
+                    <p>${service.description}</p>
+                    <h4>Features:</h4>
+                    <ul class="service-features">
+                        ${service.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <p><strong>Starting at: ${service.price}</strong></p>
+                `;
+
+                modal.style.display = 'block';
+            }
+
+            function hideServiceModal() {
+                const modal = document.getElementById('serviceModal');
+                modal.style.display = 'none';
+            }
+
+            function showQuoteModal(serviceType = '') {
+                const modal = document.getElementById('quoteModal');
+                const serviceInput = document.getElementById('quoteService');
+                
+                if (serviceType) {
+                    serviceInput.value = servicesData[serviceType]?.title || serviceType;
+                } else {
+                    serviceInput.value = 'General Electrical Service';
+                }
+
+                // Pre-fill user data if logged in
+                const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+                if (isLoggedIn) {
+                    const userEmail = localStorage.getItem('userEmail');
+                    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    const currentUser = users.find(user => user.email === userEmail);
+                    
+                    if (currentUser) {
+                        document.getElementById('quoteName').value = `${currentUser.firstName} ${currentUser.lastName}`;
+                        document.getElementById('quoteEmail').value = currentUser.email;
+                        document.getElementById('quotePhone').value = currentUser.phone;
+                    }
+                }
+
+                modal.style.display = 'block';
+            }
+
+            function hideQuoteModal() {
+                const modal = document.getElementById('quoteModal');
+                modal.style.display = 'none';
+                document.getElementById('quoteForm').reset();
+            }
+
+            function showAuthModal(defaultTab = 'login') {
+                const modal = document.getElementById('authModal');
+                if (modal) {
+                    modal.style.display = 'block';
+                    switchTab(defaultTab);
+                }
+            }
+
+            function hideAuthModal() {
+                const modal = document.getElementById('authModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                    // Clear forms
+                    const forms = modal.querySelectorAll('form');
+                    forms.forEach(form => form.reset());
+                }
+            }
+
+            function switchTab(tabName) {
+                // Update tabs
+                const tabs = document.querySelectorAll('.auth-tab');
+                tabs.forEach(tab => tab.classList.remove('active'));
+                
+                const activeTab = document.querySelector(`.auth-tab[data-tab="${tabName}"]`);
+                if (activeTab) activeTab.classList.add('active');
+
+                // Update forms
+                const forms = document.querySelectorAll('.auth-form');
+                forms.forEach(form => form.classList.remove('active'));
+                
+                const activeForm = document.getElementById(`${tabName}-form`);
+                if (activeForm) activeForm.classList.add('active');
+            }
+
+            function handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                if (!email || !password) {
+                    showNotification('Please fill in all fields', 'error');
+                    return;
+                }
+
+                // Simulate API call
+                showLoading(true, 'login');
+                
+                setTimeout(() => {
+                    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    const user = users.find(u => u.email === email && u.password === password);
+
+                    if (user) {
+                        localStorage.setItem('userLoggedIn', 'true');
+                        localStorage.setItem('userEmail', email);
+                        
+                        showNotification('Login successful!', 'success');
+                        hideAuthModal();
+                        checkAuthStatus();
+                    } else {
+                        showNotification('Invalid email or password', 'error');
+                    }
+                    
+                    showLoading(false, 'login');
+                }, 1000);
+            }
+
+            function handleRegister() {
+                const formData = {
+                    firstName: document.getElementById('registerFirstName').value,
+                    lastName: document.getElementById('registerLastName').value,
+                    email: document.getElementById('registerEmail').value,
+                    phone: document.getElementById('registerPhone').value,
+                    userType: document.getElementById('registerUserType').value,
+                    password: document.getElementById('registerPassword').value,
+                    confirmPassword: document.getElementById('registerConfirmPassword').value
+                };
+
+                // Basic validation
+                if (!validateRegistration(formData)) {
+                    return;
+                }
+
+                showLoading(true, 'register');
+
+                setTimeout(() => {
+                    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    
+                    // Check if email already exists
+                    if (users.find(u => u.email === formData.email)) {
+                        showNotification('Email already registered', 'error');
+                        showLoading(false, 'register');
+                        return;
+                    }
+
+                    // Add new user
+                    const newUser = {
+                        id: Date.now(),
+                        ...formData,
+                        createdAt: new Date().toISOString()
+                    };
+                    users.push(newUser);
+                    localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+                    // Auto login
+                    localStorage.setItem('userLoggedIn', 'true');
+                    localStorage.setItem('userEmail', formData.email);
+
+                    showNotification('Account created successfully!', 'success');
+                    hideAuthModal();
+                    checkAuthStatus();
+                    showLoading(false, 'register');
+                }, 1000);
+            }
+
+            function handleQuoteSubmission() {
+                const formData = {
+                    service: document.getElementById('quoteService').value,
+                    name: document.getElementById('quoteName').value,
+                    phone: document.getElementById('quotePhone').value,
+                    email: document.getElementById('quoteEmail').value,
+                    address: document.getElementById('quoteAddress').value,
+                    details: document.getElementById('quoteDetails').value,
+                    urgency: document.getElementById('quoteUrgency').value
+                };
+
+                // Basic validation
+                if (!formData.name || !formData.phone || !formData.email || !formData.address) {
+                    showNotification('Please fill in all required fields', 'error');
+                    return;
+                }
+
+                showLoadingQuote(true);
+
+                // Simulate API call
+                setTimeout(() => {
+                    // Store quote in localStorage (in real app, this would go to backend)
+                    const quotes = JSON.parse(localStorage.getItem('serviceQuotes') || '[]');
+                    quotes.push({
+                        id: Date.now(),
+                        ...formData,
+                        submittedAt: new Date().toISOString(),
+                        status: 'pending'
+                    });
+                    localStorage.setItem('serviceQuotes', JSON.stringify(quotes));
+
+                    showNotification('Quote request submitted successfully! We will contact you within 24 hours.', 'success');
+                    hideQuoteModal();
+                    showLoadingQuote(false);
+                }, 1500);
+            }
+
+            function showLoadingQuote(show) {
+                const button = document.querySelector('#quoteForm .btn-auth');
+                if (button) {
+                    if (show) {
+                        button.disabled = true;
+                        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                    } else {
+                        button.disabled = false;
+                        button.innerHTML = 'Submit Quote Request';
+                    }
+                }
+            }
+
+            function validateRegistration(formData) {
+                if (!formData.firstName || !formData.lastName || !formData.email || 
+                    !formData.phone || !formData.userType || !formData.password) {
+                    showNotification('Please fill in all fields', 'error');
+                    return false;
+                }
+
+                if (formData.password !== formData.confirmPassword) {
+                    showNotification('Passwords do not match', 'error');
+                    return false;
+                }
+
+                if (formData.password.length < 6) {
+                    showNotification('Password must be at least 6 characters', 'error');
+                    return false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showNotification('Please enter a valid email address', 'error');
+                    return false;
+                }
+
+                return true;
+            }
+
+            function logout() {
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userEmail');
+                showNotification('Logged out successfully', 'info');
+                checkAuthStatus();
+            }
+
+            function showLoading(show, formType) {
+                const button = document.querySelector(`#${formType}-form .btn-auth`);
+                if (button) {
+                    if (show) {
+                        button.disabled = true;
+                        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    } else {
+                        button.disabled = false;
+                        button.innerHTML = formType === 'login' ? 'Sign In' : 'Create Account';
+                    }
+                }
+            }
+
+            function showNotification(message, type = 'info') {
+                // Remove existing notifications
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                
+                const icon = type === 'success' ? 'check-circle' : 
+                            type === 'error' ? 'exclamation-circle' : 
+                            type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+                
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <i class="fas fa-${icon}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 3000);
+            }
+
+            function initTestimonialSlider() {
+                const testimonials = document.querySelectorAll('.testimonial');
+                const dots = document.querySelectorAll('.dot');
+                let currentTestimonial = 0;
+
+                function showTestimonial(index) {
+                    testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    
+                    testimonials[index].classList.add('active');
+                    dots[index].classList.add('active');
+                    currentTestimonial = index;
+                }
+
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => showTestimonial(index));
+                });
+
+                // Auto-rotate testimonials
+                setInterval(() => {
+                    currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                    showTestimonial(currentTestimonial);
+                }, 5000);
+            }
+
+            // Initialize protected state
+            disableProtectedElements();
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
